@@ -36,6 +36,11 @@ oslo-metrics = "oslo_metrics.__main__:main"
 Homepage = "https://docs.openstack.org/oslo.metrics"
 Repository = "https://opendev.org/openstack/oslo.metrics"
 
+[dependency-groups]
+types = [
+    "mypy",
+]
+
 [tool.setuptools.packages.find]
 include = ["oslo_metrics*"]
 
