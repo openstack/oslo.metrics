@@ -29,13 +29,13 @@ class MetricValidationError(Exception):
 
 class _MetricActionDict(TypedDict, total=False):
     action: str
-    value: str
+    value: str | float | None
 
 
 class MetricAction:
     actions = ['inc', 'observe']
 
-    def __init__(self, action: str, value: str) -> None:
+    def __init__(self, action: str, value: str | float | None) -> None:
         if action not in self.actions:
             raise UnSupportedMetricActionError(
                 f"{action} action is not supported"
@@ -63,7 +63,11 @@ class MetricAction:
 
 class Metric:
     def __init__(
-        self, module: str, name: str, action: MetricAction, **labels: str
+        self,
+        module: str,
+        name: str,
+        action: MetricAction,
+        **labels: str | bool | float | None,
     ) -> None:
         self.module = module
         self.name = name
